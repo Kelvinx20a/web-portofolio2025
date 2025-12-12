@@ -1,0 +1,725 @@
+html{
+    scroll-behavior: smooth;
+}
+
+/* =================================== */
+/* COLOR PALETTE VARIABLES (BIRU NEON) */
+/* =================================== */
+:root {
+    --primary-gradient: linear-gradient(135deg, #00C6FF, #0072FF); /* Biru Neon */
+    --primary-color-start: #00C6FF; /* Cyan */
+    --primary-color-end: #0072FF; /* Biru Terang */
+    --neon-glow-shadow: 0 0 10px rgba(0, 198, 255, 0.5), 0 0 20px rgba(0, 114, 255, 0.4);
+    --background-dark: #0A0A0A;
+    --card-background: #151515;
+    --navbar-height: 60px; /* Variabel baru untuk tinggi navbar */
+}
+
+/* GLOBAL RESET & BASE STYLING */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--background-dark); 
+    line-height: 1.6;
+    color: white;
+    scroll-behavior: smooth; 
+}
+
+/* GLOBAL SECTION STYLING */
+.section-subtitle {
+    text-align: center;
+    color: #888;
+    margin-bottom: 40px;
+    font-size: 1.1em;
+}
+
+/* =================================== */
+/* 1. NAVBAR & SCROLL HIDE/SHOW SETUP */
+/* =================================== */
+.navbar {
+    background-color: rgba(18, 18, 18, 0.8); 
+    backdrop-filter: blur(10px); 
+    -webkit-backdrop-filter: blur(10px); 
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 25px;
+    position: fixed; 
+    width: 100%;
+    height: var(--navbar-height); /* Menggunakan variabel tinggi */
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+    transition: top 0.3s ease-in-out; 
+}
+
+.navbar-hidden {
+    top: calc(-1 * var(--navbar-height)); 
+}
+
+/* Gradien Teks pada Logo */
+.logo {
+    font-size: 1.8em;
+    font-weight: bold;
+    letter-spacing: 1px;
+    background-image: var(--primary-gradient);
+    -webkit-background-clip: text; 
+    background-clip: text;
+    -webkit-text-fill-color: transparent; 
+    text-fill-color: transparent;
+    text-shadow: 0px 0px 5px rgba(0, 114, 255, 0.4); 
+    display: inline-block;
+    cursor: pointer;
+    transition: transform 0.3s ease, text-shadow 0.3s ease;
+}
+
+.logo a{
+    text-decoration: none;
+}
+
+.logo:hover {
+    transform: translateY(-3px); 
+    text-shadow: 0px 0px 8px rgba(0, 114, 255, 0.7); 
+}
+
+/* Nav Links & Hover Gradien */
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    padding: 0 18px;
+    transition: all 0.3s ease;
+    font-size: 1.05em;
+    display: inline-block;
+}
+
+.nav-links a:hover {
+    transform: translateY(-2px);
+    background-image: var(--primary-gradient);
+    -webkit-background-clip: text; 
+    background-clip: text;
+    -webkit-text-fill-color: transparent; 
+    text-fill-color: transparent;
+    text-shadow: 0px 0px 2px rgba(0, 114, 255, 0.5); 
+}
+
+/* Hamburger default tersembunyi di desktop */
+#nav-toggle,
+.menu-icon {
+    display: none;
+}
+
+/* =================================== */
+/* 2. HERO SECTION */
+/* =================================== */
+.hero-section {
+    background-color: var(--background-dark); 
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding-top: calc(var(--navbar-height) + 40px); /* Penyesuaian padding top */
+    padding-bottom: 50px;
+}
+
+.hero-content-wrapper {
+    display: flex;
+    align-items: center; 
+    justify-content: space-between;
+    width: 90%;
+    max-width: 1200px;
+    padding: 0 20px;
+    position: relative;
+    z-index: 2; 
+}
+
+/* Styling Kolom Kiri (Teks) */
+.hero-text {
+    flex: 1;
+    max-width: 550px;
+    padding-right: 40px;
+    color: white;
+}
+
+.hero-text .tagline {
+    font-size: 1.1em;
+    font-weight: 500;
+    margin-bottom: 10px;
+    background-image: var(--primary-gradient);
+    -webkit-background-clip: text; 
+    background-clip: text;
+    -webkit-text-fill-color: transparent; 
+    text-fill-color: transparent;
+}
+
+.hero-text h1 {
+    font-size: 3.5em;
+    margin-bottom: 20px;
+    line-height: 1.2;
+    text-shadow: 0 0 15px rgba(0, 114, 255, 0.4); 
+}
+
+.hero-text p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+    color: #b0b0b0;
+}
+
+.cta-button {
+    background-color: var(--primary-color-start);
+    color: black; 
+    padding: 18px 40px;
+    text-decoration: none;
+    border-radius: 50px;
+    font-size: 1.2em;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 114, 255, 0.5);
+}
+
+.cta-button:hover {
+    background-color: var(--primary-color-end);
+    color: white;
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 114, 255, 0.8);
+}
+
+/* Styling Kolom Kanan (Gambar Anda) */
+.hero-image-container {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.hero-profile-img {
+    width: 350px; 
+    height: 350px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid var(--primary-color-start);
+    
+    /* Efek Glow Neon */
+    box-shadow: 
+        0 0 20px rgba(0, 114, 255, 0.7),
+        0 0 40px rgba(0, 198, 255, 0.5),
+        0 0 60px rgba(0, 114, 255, 0.3);
+    
+    transition: transform 0.4s ease-in-out;
+}
+
+.hero-profile-img:hover {
+    transform: scale(1.05);
+}
+
+/* =================================== */
+/* 3. SKILLS SECTION (TAGS NEON) */
+/* =================================== */
+.skills-section {
+    padding: 60px 20px;
+    text-align: center;
+    background-color: var(--background-dark); 
+    border-top: 1px solid #1f1f1f;
+}
+
+.skills-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.skill-tag {
+    padding: 12px 25px;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 1em;
+    cursor: default;
+    transition: all 0.3s ease;
+    border: 2px solid;
+    background-color: var(--card-background); 
+    color: white;
+}
+
+.skill-tag:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 15px rgba(0, 114, 255, 0.8);
+}
+
+.skill-icon {
+    margin-right: 8px;
+}
+
+/* Warna dan Glow spesifik untuk setiap teknologi */
+.laravel-tag {
+    border-color: #FF2D20;
+    box-shadow: 0 0 10px rgba(255, 45, 32, 0.4);
+}
+.php-tag {
+    border-color: #777BB4;
+    box-shadow: 0 0 10px rgba(119, 123, 180, 0.4);
+}
+.js-tag {
+    border-color: #F7DF1E;
+    color: #F7DF1E; 
+    box-shadow: 0 0 10px rgba(247, 223, 30, 0.4);
+}
+.frontend-tag {
+    border-color: var(--primary-color-start);
+    box-shadow: 0 0 10px rgba(0, 198, 255, 0.4);
+}
+
+/* =================================== */
+/* 4. PROJECTS SECTION */
+/* =================================== */
+.projects-section {
+    padding: 60px 20px;
+    background-color: #121212; 
+}
+
+.projects-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.project-card {
+    background-color: var(--card-background);
+    border: 1px solid #333;
+    padding: 25px;
+    border-radius: 10px;
+    width: 350px;
+    transition: all 0.4s ease;
+    box-shadow: 0 0 15px rgba(0, 114, 255, 0.2); 
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 25px rgba(0, 198, 255, 0.5);
+    border-color: var(--primary-color-start);
+}
+
+.project-title {
+    font-size: 1.5em;
+    margin-bottom: 5px;
+    background-image: var(--primary-gradient);
+    -webkit-background-clip: text; 
+    background-clip: text;
+    -webkit-text-fill-color: transparent; 
+    text-fill-color: transparent;
+}
+
+.project-company {
+    font-size: 0.9em;
+    color: #00FFC6; 
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.project-desc {
+    color: #b0b0b0;
+    margin-bottom: 20px;
+}
+
+/* =================================== */
+/* 5. FITUR SECTION (KARTU NEON) */
+/* =================================== */
+.main-content {
+    padding: 60px 20px;
+    background-color: var(--background-dark);
+}
+
+.main-title {
+    text-align: center;
+    margin-bottom: 50px;
+    font-size: 2.5em;
+    background-image: var(--primary-gradient);
+    -webkit-background-clip: text; 
+    background-clip: text;
+    -webkit-text-fill-color: transparent; 
+    text-fill-color: transparent;
+    text-shadow: 0 0 10px rgba(0, 114, 255, 0.5); 
+}
+
+.card-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px; 
+    flex-wrap: wrap; 
+    padding: 20px;
+}
+
+.neon-card {
+    background-color: var(--card-background);
+    border: 1px solid #333;
+    padding: 30px;
+    border-radius: 12px;
+    width: 300px;
+    text-align: center;
+    position: relative;
+    
+    /* Efek Neon Utama */
+    box-shadow: var(--neon-glow-shadow); 
+        
+    transition: all 0.4s ease-in-out;
+}
+
+.neon-card:hover {
+    background-color: #1f1f1f;
+    box-shadow: 
+        0 0 15px rgba(0, 198, 255, 0.8), 
+        0 0 30px rgba(0, 114, 255, 0.7); 
+    transform: scale(1.03);
+}
+
+.neon-card h3 {
+    background-image: var(--primary-gradient);
+    -webkit-background-clip: text; 
+    background-clip: text;
+    -webkit-text-fill-color: transparent; 
+    text-fill-color: transparent;
+    font-size: 1.6em;
+    margin-bottom: 15px;
+    text-shadow: 0 0 5px rgba(0, 114, 255, 0.5); 
+}
+
+.neon-card p {
+    color: #b0b0b0;
+    margin-bottom: 0;
+    font-size: 0.95em;
+}
+
+.icon-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+    width: 60px;
+    height: 60px;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 50%;
+    
+    background-image: var(--primary-gradient);
+    box-shadow: 0 0 10px var(--primary-color-start), 0 0 20px var(--primary-color-end);
+}
+
+.icon {
+    font-size: 2em;
+    line-height: 1;
+    color: black; 
+}
+
+.card-link {
+    color: var(--primary-color-start);
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.card-link:hover {
+    color: var(--primary-color-end);
+    text-shadow: 0 0 5px var(--primary-color-end);
+}
+
+/* =================================== */
+/* 6. CONTACT SECTION STYLING */
+/* =================================== */
+.contact-section {
+    padding: 80px 20px;
+    background-color: var(--background-dark); 
+    text-align: center;
+    border-top: 1px solid #1f1f1f;
+}
+
+.contact-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.contact-form-card,
+.contact-info-card {
+    background-color: var(--card-background);
+    border: 1px solid #333;
+    padding: 30px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 450px;
+    text-align: left;
+    box-shadow: 0 0 10px rgba(0, 114, 255, 0.2);
+}
+
+.contact-form-card h3,
+.contact-info-card h3 {
+    font-size: 1.8em;
+    margin-bottom: 25px;
+    background-image: var(--primary-gradient);
+    -webkit-background-clip: text; 
+    background-clip: text;
+    -webkit-text-fill-color: transparent; 
+    text-fill-color: transparent;
+    text-shadow: 0 0 5px rgba(0, 114, 255, 0.5); 
+}
+
+/* Styling Formulir */
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid #333;
+    border-radius: 8px;
+    background-color: #1e1e1e;
+    color: white;
+    font-size: 1em;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--primary-color-start);
+    box-shadow: 0 0 8px rgba(0, 198, 255, 0.5);
+}
+
+.send-button {
+    width: 100%;
+    text-align: center;
+    display: block; 
+    padding: 15px 30px;
+    margin-top: 10px;
+    font-size: 1.1em;
+}
+
+/* Styling Info Kontak (Ikon Neon Biru Konsisten) */
+.info-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.info-icon {
+    font-size: 1.5em;
+    margin-right: 15px;
+    color: var(--primary-color-start); 
+    text-shadow: 0 0 5px rgba(0, 198, 255, 0.8); 
+}
+
+.contact-info-card p {
+    color: #b0b0b0;
+}
+
+/* Social Links - Mengatur margin agar terpisah dari info kontak di atas */
+.social-links {
+    margin-top: 30px; 
+    padding-top: 20px;
+    border-top: 1px solid #333;
+}
+
+/* Mengatur gaya tautan di dalam social links */
+.social-links .info-item p a {
+    color: var(--primary-color-start); 
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s, text-shadow 0.3s;
+}
+
+.social-links .info-item p a:hover {
+    color: var(--primary-color-end);
+    text-shadow: 0 0 5px var(--primary-color-end);
+    text-decoration: underline;
+}
+
+/* =================================== */
+/* 7. FOOTER */
+/* =================================== */
+.site-footer {
+    background-color: #121212;
+    color: #b0b0b0;
+    text-align: center;
+    padding: 20px;
+    margin-top: 0;
+    border-top: 1px solid #333;
+}
+
+
+/* =================================== */
+/* MEDIA QUERY (MOBILE & RESPONSIF) */
+/* =================================== */
+@media (max-width: 850px) {
+    /* Hero Section Responsif */
+    .hero-content-wrapper {
+        flex-direction: column;
+        text-align: center;
+        width: 100%;
+    }
+    
+    .hero-section {
+        min-height: auto;
+        padding: 50px 0;
+        padding-top: 100px;
+    }
+
+    .hero-text {
+        order: 2;
+        padding: 20px;
+        max-width: 100%;
+    }
+
+    .hero-image-container {
+        order: 1;
+        justify-content: center;
+        margin-bottom: 30px;
+    }
+    
+    .hero-profile-img {
+        width: 250px;
+        height: 250px;
+    }
+
+    .hero-text h1 {
+        font-size: 2.5em;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Navbar Responsif (Hamburger) */
+    .menu-icon {
+        display: block;
+        cursor: pointer;
+        font-size: 1.8em;
+        line-height: 1; /* PENTING: Untuk penempatan vertikal yang lebih baik */
+        color: white;
+        position: relative;
+        z-index: 1001;
+        height: 100%; /* Pastikan tingginya sesuai elemen induk */
+        display: flex; /* Gunakan flex untuk centering ikon */
+        align-items: center; /* Centering vertikal */
+        justify-content: center; /* Centering horizontal */
+        transition: color 0.3s, transform 0.3s;
+    }
+    
+    /* Menyembunyikan checkbox */
+    #nav-toggle {
+        opacity: 0;
+        position: absolute;
+        pointer-events: none;
+    }
+
+    /* --- PERBAIKAN PRESISI IKON X & POSISI MENU --- */
+    
+    /* 1. Sembunyikan konten ikon asli (☰) dengan warna transparan saat dicentang */
+    #nav-toggle:checked + .menu-icon {
+        color: transparent; 
+        /* Jangan gunakan transform: rotate pada elemen utama, cukup pseudo-element */
+        transform: none;
+    }
+    
+    /* 2. Secara default, sembunyikan pseudo-element (ikon 'X') */
+    .menu-icon::before {
+        content: ""; 
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+    }
+
+    /* 3. Tampilkan ikon 'X' menggunakan ::before saat dicentang */
+    #nav-toggle:checked + .menu-icon::before {
+        content: "\2715"; /* Kode unicode untuk 'X' */
+        font-size: 1.2em;
+        line-height: 1; 
+        position: absolute;
+        /* Menggunakan 0 dan transform untuk centering yang lebih solid */
+        top: 0; 
+        left: 0;
+        transform: translate(0, 0); /* Reset transform */
+        /* Gunakan flexbox lagi di sini untuk penempatan presisi */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        color: var(--primary-color-start);
+        z-index: 1002; 
+        transition: content 0s, transform 0.3s;
+    }
+    
+    /* PERBAIKAN: Menurunkan posisi menu navigasi */
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background-color: rgba(18, 18, 18, 0.95); 
+        position: absolute;
+        top: var(--navbar-height); /* Menggunakan tinggi navbar agar pas di bawahnya */
+        left: 0;
+        padding: 0; /* Hapus padding agar tidak ada jarak di atas */
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    }
+    
+    #nav-toggle:checked ~ .nav-links {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 15px 20px;
+        border-top: 1px solid #333;
+        font-size: 1em;
+        transform: none;
+        color: white;
+    }
+
+    /* Konten Responsif */
+    .card-container, .projects-container {
+        padding: 0;
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .neon-card, .project-card {
+        width: 90%; 
+    }
+    
+    .skills-container {
+        padding: 0 10px;
+    }
+
+    .contact-form-card,
+    .contact-info-card {
+        max-width: 90%;
+    }
+    
+    .social-links {
+        margin-top: 30px; 
+    }
+}
+
+/* Styling Info Kontak */
+.info-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.info-icon {
+    font-size: 1.5em; 
+    margin-right: 15px;
+    color: var(--primary-color-start); 
+    text-shadow: 0 0 5px rgba(0, 198, 255, 0.8); 
+}
