@@ -1,56 +1,98 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kelvin | Full-Stack Web Developer (Biru Neon)</title>
+    <title>Kelvin | Full-Stack Web Developer & UI/UX Designer</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <section id="beranda"></section>
+    <section id="home"></section>
     <header class="navbar">
-        <div class="logo" id="beranda"><a href="#beranda">Kelvin</a></div>
+        <div class="logo"><a href="#home">Kelvin</a></div>
         
         <input type="checkbox" id="nav-toggle"> 
         <label for="nav-toggle" class="menu-icon">&#9776;</label>
 
         <nav class="nav-links">
-            <a href="#beranda">Beranda</a>
-            <a href="#skills">Keahlian</a>
-            <a href="#projects">Proyek</a>
-            <a href="#kontak-section">Kontak</a> 
+            <a href="#home">Home</a>
+            <a href="#about-me">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a> 
         </nav>
     </header>
 
-    <section class="hero-section" id="beranda">
+    <section class="hero-section" id="home">
         <div class="hero-content-wrapper">
             
             <div class="hero-text">
-                <p class="tagline">Pengembang Web | Desainer UI/UX</p>
-                <h1>Selamat Datang, Saya Kelvin.</h1>
-                <p>Menciptakan solusi digital modern dengan fokus pada performa dan estetika futuristik. Saya Full-Stack Developer dengan Laravel & PHP.</p>
-                <a href="#projects" class="cta-button">Lihat Portofolio &rarr;</a>
+                <p class="tagline">Web Developer | UI/UX Designer</p>
+                <h1>Welcome, I'm Kelvin.</h1>
+                <p>Creating modern digital solutions focusing on performance and futuristic aesthetics. I am a Full-Stack Developer proficient in Laravel & PHP, and a UI/UX designer using Figma.</p>
+                <a href="#projects" class="cta-button">View Portfolio &rarr;</a>
             </div>
 
             <div class="hero-image-container">
-                <img src="kelpin.jpg" alt="Foto Profil Kelvin" class="hero-profile-img">
+                <img src="hero-img.jpg" alt="Kelvin Profile Photo" class="hero-profile-img">
             </div>
 
         </div>
     </section>
 
+    <section class="about-section" id="about-me">
+        <h2 class="main-title">About Me</h2>
+        <p class="section-subtitle">Academic background and philosophy behind digital development.</p>
+        
+        <div class="about-container">
+            
+            <div class="about-text-card">
+                <h3>Hello! I'm Kelvin.</h3>
+                
+                <p>Let me introduce myself, I'm Kelvin Agustian Rezkia Afdillah. I am an active 5th-Semester student in Information Systems at Institut Bisnis dan Informatika Kesatuan (IBIK). My academic background provides a strong foundation in integrating technology with business strategy, ensuring efficient system design.</p>
+                
+                <p>My core focus is Full-Stack Development (specializing in Laravel, CodeIgniter, and PHP) and UI/UX Design (using Figma). I thrive on creating high-performing, functional, and visually stunning digital solutions that offer an intuitive user experience (UX).</p>
+
+                <p>Outside of tech, I am a passionate music enthusiast. I enjoy playing the guitar and have experience playing in a band and performing live music. This passion for teamwork and performance fuels my creativity in design and development.</p>
+
+                <div class="academic-highlight">
+                    <span class="highlight-icon">&#127891;</span> <br>
+                    <p>
+                        IBIK - Institut Bisnis dan Informatika Kesatuan<br>
+                        Major in Information Systems | Semester V
+                    </p>
+                </div>
+                
+                <a href="#contact" class="cta-button minimal-cta">Let's Collaborate &rarr;</a>
+            </div>
+            
+            <div class="about-profile-styled">
+                <img src="about-img.jpg" alt="Kelvin Full-Stack Developer" class="profile-image-about"> 
+                <p>Full-Stack Developer | UI/UX Designer</p>
+            </div>
+        </div>
+    </section>
+
     <section class="skills-section" id="skills">
-        <h2 class="main-title">Keahlian & Teknologi</h2>
-        <p class="section-subtitle">Spesialisasi dalam Pengembangan Full-Stack modern.</p>
+        <h2 class="main-title">Skills & Technology</h2>
+        <p class="section-subtitle">Specializing in modern Full-Stack Development and Interface Design.</p>
         
         <div class="skills-container">
             <div class="skill-tag laravel-tag">
                 <span class="skill-icon">&#128221;</span> Laravel Framework
             </div>
             
+            <div class="skill-tag ci4-tag">
+                <span class="skill-icon">&#128221;</span> CodeIgniter 4
+            </div>
+            
             <div class="skill-tag php-tag">
                 <span class="skill-icon">&#9889;</span> PHP
+            </div>
+            
+            <div class="skill-tag python-tag">
+                <span class="skill-icon">&#128187;</span> Python
             </div>
             
             <div class="skill-tag js-tag">
@@ -60,56 +102,71 @@
             <div class="skill-tag frontend-tag">
                 <span class="skill-icon">&#128187;</span> HTML & CSS
             </div>
+            
+            <div class="skill-tag figma-tag">
+                <span class="skill-icon">&#127912;</span> Figma UI/UX Design
+            </div>
+            <div class="skill-tag figma-tag">
+                <span class="skill-icon">&#128196;</span> Wireflow & Prototyping
+            </div>
+            
         </div>
     </section>
 
     <section class="projects-section" id="projects">
-        <h2 class="main-title">Pengalaman & Proyek Nyata</h2>
-        <p class="section-subtitle">Membuktikan keahlian Full-Stack melalui pengalaman industri dan akademis.</p>
+        <h2 class="main-title">Real Experience & Projects</h2>
+        <p class="section-subtitle">Demonstrating Full-Stack expertise through industrial and academic experience.</p>
         
         <div class="projects-container">
             
+            <div class="project-card design-project">
+                <h3 class="project-title">Math Kids (Toddler Counting App)</h3>
+                <p class="project-company">UI/UX Design Project (Figma Wireflow)</p>
+                <p class="project-desc">Created the Wireflow and mockup for a children's educational app using Figma. Focused on information architecture, flow, and intuitive visuals for young users.</p>
+                <a href="https://www.figma.com/design/XOoXkqKn01yiRKJTyqeMXq/Tugas-IMK-membuat-aplikasi-menghitung-anak-TK?node-id=0-1&t=C9Lav5yS17AeDoYS-1" target="_blank" class="card-link">View Figma Design &rarr;</a>
+            </div>
+
             <div class="project-card">
-                <h3 class="project-title">Magang Full-Stack Developer</h3>
-                <p class="project-company">BLST Bogor (3 Bulan)</p>
-                <p class="project-desc">Berkontribusi pada pengembangan fitur Front-End (HTML/CSS/JS) dan Back-End menggunakan **Laravel & PHP**. Fokus pada optimasi dan implementasi UI/UX.</p>
-                <a href="https://blst.co.id/" target="_blank" class="card-link">Kunjungi BLST &rarr;</a>
+                <h3 class="project-title">Full-Stack Developer Internship</h3>
+                <p class="project-company">BLST Bogor (3 Months)</p>
+                <p class="project-desc">Contributed to Front-End (HTML/CSS/JS) and Back-End feature development using Laravel & PHP. Focused on UI/UX optimization and implementation.</p>
+                <a href="https://blst.co.id/" target="_blank" class="card-link">Visit BLST &rarr;</a>
             </div>
 
             <div class="project-card academic-project">
-                <h3 class="project-title">AKUNSI (Sistem Informasi Akuntansi)</h3>
-                <p class="project-company">Proyek Dosen (Web Developer)</p>
-                <p class="project-desc">Membangun Sistem Informasi Akuntansi, menerapkan pemahaman sistematis dan struktur Back-End untuk pengelolaan data finansial yang akurat.</p>
-                <a href="#" class="card-link">Detail Proyek &rarr;</a>
+                <h3 class="project-title">AKUNSI (Accounting Information System)</h3>
+                <p class="project-company">Lecturer Project (Full-Stack Developer)</p>
+                <p class="project-desc">Built an Accounting Information System. Contributed to both the Front-End and Back-End. The project was re-initiated from native PHP to Laravel Framework upon my involvement.</p>
+                <a href="#" class="card-link">Project Details &rarr;</a>
             </div>
 
             <div class="project-card private-project">
-                <h3 class="project-title">Sistem Website Wedding Organizer</h3>
-                <p class="project-company">Freelance / Proyek Pribadi</p>
-                <p class="project-desc">Merancang dan mengembangkan sistem lengkap untuk mengelola klien, jadwal, vendor, dan paket pernikahan, memudahkan administrasi WO.</p>
-                <a href="#" class="card-link">Lihat Detail Studi Kasus &rarr;</a>
+                <h3 class="project-title">Wedding Organizer Website System</h3>
+                <p class="project-company">Vocational Exam (SMK Competency Test) | Laravel Framework</p>
+                <p class="project-desc">Designed and developed a complete system to manage clients, schedules, vendors, and wedding packages using the Laravel Framework as part of a Competency Test concept.</p>
+                <a href="#" class="card-link">View Case Study Details &rarr;</a>
             </div>
 
             <div class="project-card catalog-project">
-                <h3 class="project-title">Astronut - Katalog & Pemesanan Donat</h3>
-                <p class="project-company">Proyek E-Commerce/Studi Kasus</p>
-                <p class="project-desc">Membangun platform katalog donat yang menarik (Astronut) dengan fitur tampilan produk, harga, dan alur pemesanan sederhana menggunakan Back-End Laravel.</p>
-                <a href="#" class="card-link">Lihat Detail Studi Kasus &rarr;</a>
+                <h3 class="project-title">Astronut - Donut Catalog & Ordering</h3>
+                <p class="project-company">4th Semester Final Project | CodeIgniter 4</p>
+                <p class="project-desc">Built an attractive donut catalog and ordering platform (Astronut) using the CodeIgniter 4 Framework. A team project focused on a streamlined ordering process.</p>
+                <a href="#" class="card-link">View Case Study Details &rarr;</a>
             </div>
             
             <div class="project-card catalog-project">
-                <h3 class="project-title">Skies Fall - Katalog Game Ace Combat</h3>
-                <p class="project-company">Proyek Media & Informasi</p>
-                <p class="project-desc">Website katalog informatif yang didedikasikan untuk game Ace Combat, menampilkan detail pesawat tempur, lore, dan trailer dengan fokus pada kecepatan loading.</p>
-                <a href="#" class="card-link">Lihat Detail Studi Kasus &rarr;</a>
+                <h3 class="project-title">Skies Fall - Ace Combat Game Catalog</h3>
+                <p class="project-company">Media & Information Project | Design & Laravel</p>
+                <p class="project-desc">Developed an informative catalog platform focused on immersive and engaging UI/UX design for Ace Combat game content. Built using the Laravel Framework for backend data management.</p>
+                <a href="#" class="card-link">View Case Study Details &rarr;</a>
             </div>
 
         </div>
     </section>
     
-    <main class="main-content" id="fitur">
-        <h2 class="main-title">Mengapa Memilih Saya?</h2>
-        <p class="section-subtitle">Nilai-nilai yang saya bawa dalam setiap proyek digital.</p>
+    <main class="main-content" id="features">
+        <h2 class="main-title">Why Choose Me?</h2>
+        <p class="section-subtitle">The values I bring to every digital project.</p>
         
         <div class="card-container">
             
@@ -117,45 +174,45 @@
                 <div class="icon-wrapper">
                     <span class="icon">&#9889;</span> 
                 </div>
-                <h3>Adaptasi Cepat</h3>
-                <p>Saya memiliki kemauan kuat untuk mempelajari teknologi dan *framework* baru dengan cepat, memastikan proyek tetap relevan dan inovatif.</p>
+                <h3>Rapid Adaptation</h3>
+                <p>I have a strong willingness to learn new technologies and frameworks quickly, ensuring projects remain relevant and innovative.</p>
             </div>
 
             <div class="neon-card">
                 <div class="icon-wrapper">
                     <span class="icon">&#128187;</span> 
                 </div>
-                <h3>Desain Futuristik</h3>
-                <p>Tampilan antarmuka modern, responsif, dan memberikan pengalaman pengguna terbaik.</p>
+                <h3>Futuristic Design</h3>
+                <p>Modern, responsive interface displays that provide the best possible user experience.</p>
             </div>
             
             <div class="neon-card">
                 <div class="icon-wrapper">
                     <span class="icon">&#128227;</span> 
                 </div>
-                <h3>Keterampilan Penuh</h3>
-                <p>Mampu bekerja di Front-End dan Back-End (Full-Stack) untuk solusi terintegrasi.</p>
+                <h3>Full-Stack Proficiency</h3>
+                <p>Able to work across Front-End, Back-End (Full-Stack) and UI/UX Design, delivering integrated solutions from concept to implementation.</p>
             </div>
         </div>
     </main>
 
-    <section class="contact-section" id="kontak-section">
-        <h2 class="main-title">Hubungi Saya</h2>
-        <p class="section-subtitle">Mari berkolaborasi membangun proyek digital futuristik Anda.</p>
+    <section class="contact-section" id="contact">
+        <h2 class="main-title">Contact Me</h2>
+        <p class="section-subtitle">Let's collaborate to build your futuristic digital project.</p>
 
         <div class="contact-container">
             <div class="contact-form-card">
-                <h3>Kirim Pesan Cepat</h3>
+                <h3>Send a Quick Message</h3>
                 <form action="#" method="POST" class="contact-form">
-                    <input type="text" name="nama" placeholder="Nama Lengkap" required>
-                    <input type="email" name="email" placeholder="Alamat Email" required>
-                    <textarea name="pesan" placeholder="Pesan Anda" rows="5" required></textarea>
-                    <button type="submit" class="cta-button send-button">Kirim Pesan &rarr;</button>
+                    <input type="text" name="nama" placeholder="Full Name" required>
+                    <input type="email" name="email" placeholder="Email Address" required>
+                    <textarea name="pesan" placeholder="Your Message" rows="5" required></textarea>
+                    <button type="submit" class="cta-button send-button">Send Message &rarr;</button>
                 </form>
             </div>
 
             <div class="contact-info-card">
-                <h3>Informasi Kontak</h3>
+                <h3>Contact Information</h3>
                 
                 <div class="info-item">
                     <span class="info-icon">&#128231;</span>
@@ -164,12 +221,12 @@
                 
                 <div class="info-item">
                     <span class="info-icon">&#128222;</span>
-                    <p>Telepon/WhatsApp: +62 812-9880-5922</p>
+                    <p>Phone/WhatsApp: +62 812-9880-5922</p>
                 </div>
                 
                 <div class="info-item">
                     <span class="info-icon">&#128205;</span>
-                    <p>Lokasi: Bogor, Indonesia</p>
+                    <p>Location: Bogor, Indonesia</p>
                 </div>
 
                 <div class="social-links">
@@ -202,13 +259,13 @@
             lastScrollY = window.scrollY;
         });
 
-        // [FITUR] Close menu saat mengklik salah satu link
+        // [FEATURE] Close menu when clicking a link (mobile only)
         const navLinks = document.querySelectorAll('.nav-links a');
         const navToggle = document.getElementById('nav-toggle');
 
         navLinks.forEach(link => {
             link.addEventListener('click', () => {
-                // Pastikan menu tertutup setelah mengklik link
+                // Ensure the menu closes after clicking a link
                 if (navToggle.checked) {
                     navToggle.checked = false;
                 }
