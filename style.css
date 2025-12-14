@@ -3,16 +3,25 @@ html{
 }
 
 /* =================================== */
-/* COLOR PALETTE VARIABLES (BIRU NEON) */
+/* COLOR PALETTE VARIABLES */
 /* =================================== */
 :root {
-    --primary-gradient: linear-gradient(135deg, #00C6FF, #0072FF); /* Biru Neon */
-    --primary-color-start: #00C6FF; /* Cyan */
-    --primary-color-end: #0072FF; /* Biru Terang */
-    --neon-glow-shadow: 0 0 10px rgba(0, 198, 255, 0.5), 0 0 20px rgba(0, 114, 255, 0.4);
-    --background-dark: #0A0A0A;
-    --card-background: #151515;
-    --navbar-height: 60px; /* Variabel baru untuk tinggi navbar */
+    /* Warna Utama: Gradien Neon yang Bersinar */
+    --primary-gradient: linear-gradient(135deg, #00C6FF, #32CD32); /* Biru ke Hijau Neon */
+    --primary-color-start: #00C6FF; 
+    --primary-color-end: #32CD32; 
+    
+    /* Efek Gelap (Neon Glow) */
+    --light-shadow: 0 0 10px rgba(0, 198, 255, 0.4), 0 0 20px rgba(50, 205, 50, 0.2); 
+    
+    /* Warna Dasar Tema Gelap */
+    --background-dark: #121212; 
+    --background-mid: #1E1E1E;  
+    --card-background: #2D2D2D; 
+    --text-light: #F8F8F8;
+    --text-secondary: #B0B0B0; 
+    
+    --navbar-height: 60px; 
 }
 
 /* GLOBAL RESET & BASE STYLING */
@@ -25,13 +34,14 @@ html{
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background-color: var(--background-dark); 
-    line-height: 1.6; color: white;
+    line-height: 1.6; 
+    color: var(--text-light); 
 }
 
 /* GLOBAL SECTION STYLING */
 .section-subtitle {
     text-align: center;
-    color: #888;
+    color: var(--text-secondary); 
     margin-bottom: 40px;
     font-size: 1.1em;
 }
@@ -40,20 +50,20 @@ body {
 /* 1. NAVBAR & SCROLL HIDE/SHOW SETUP */
 /* =================================== */
 .navbar {
-    background-color: rgba(18, 18, 18, 0.8); 
+    background-color: rgba(30, 30, 30, 0.95); 
     backdrop-filter: blur(10px); 
     -webkit-backdrop-filter: blur(10px); 
-    color: white;
+    color: var(--text-light); 
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 15px 25px;
     position: fixed; 
     width: 100%;
-    height: var(--navbar-height); /* Menggunakan variabel tinggi */
+    height: var(--navbar-height); 
     top: 0;
     z-index: 1000;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5); 
     transition: top 0.3s ease-in-out; 
 }
 
@@ -71,10 +81,10 @@ body {
     background-clip: text;
     -webkit-text-fill-color: transparent; 
     text-fill-color: transparent;
-    text-shadow: 0px 0px 5px rgba(0, 114, 255, 0.4); 
+    text-shadow: 0 0 5px rgba(0, 198, 255, 0.5); /* Shadow Neon Halus pada logo */
     display: inline-block;
     cursor: pointer;
-    transition: transform 0.3s ease, text-shadow 0.3s ease;
+    transition: transform 0.3s ease;
 }
 
 .logo a{
@@ -83,12 +93,12 @@ body {
 
 .logo:hover {
     transform: translateY(-3px); 
-    text-shadow: 0px 0px 8px rgba(0, 114, 255, 0.7); 
+    text-shadow: 0 0 10px rgba(0, 198, 255, 0.8); 
 }
 
 /* Nav Links & Hover Gradien */
 .nav-links a {
-    color: white;
+    color: var(--text-light); 
     text-decoration: none;
     padding: 0 18px;
     transition: all 0.3s ease;
@@ -103,7 +113,7 @@ body {
     background-clip: text;
     -webkit-text-fill-color: transparent; 
     text-fill-color: transparent;
-    text-shadow: 0px 0px 2px rgba(0, 114, 255, 0.5); 
+    text-shadow: 0 0 8px rgba(0, 198, 255, 0.5); 
 }
 
 /* Hamburger default tersembunyi di desktop */
@@ -143,7 +153,7 @@ body {
     flex: 1;
     max-width: 550px;
     padding-right: 40px;
-    color: white;
+    color: var(--text-light); 
 }
 
 .hero-text .tagline {
@@ -161,18 +171,18 @@ body {
     font-size: 3.5em;
     margin-bottom: 20px;
     line-height: 1.2;
-    text-shadow: 0 0 15px rgba(0, 114, 255, 0.4); 
+    text-shadow: none; 
 }
 
 .hero-text p {
     font-size: 1.2em;
     margin-bottom: 30px;
-    color: #b0b0b0;
+    color: var(--text-secondary); 
 }
 
 .cta-button {
     background-color: var(--primary-color-start);
-    color: black; 
+    color: var(--background-dark); 
     padding: 15px 40px;
     text-decoration: none;
     border-radius: 50px;
@@ -181,17 +191,17 @@ body {
     transition: all 0.3s ease;
     border: none;
     cursor: pointer;
-    box-shadow: 0 4px 15px rgba(0, 114, 255, 0.5);
+    box-shadow: 0 0 10px rgba(0, 198, 255, 0.5), 0 0 20px rgba(0, 198, 255, 0.3);
 }
 
 .cta-button:hover {
     background-color: var(--primary-color-end);
-    color: white;
+    color: var(--background-dark);
     transform: translateY(-5px);
-    box-shadow: 0 8px 20px rgba(0, 114, 255, 0.8);
+    box-shadow: 0 0 15px rgba(50, 205, 50, 0.7), 0 0 30px rgba(50, 205, 50, 0.4); 
 }
 
-/* Styling Kolom Kanan (Gambar Anda) */
+/* Styling Kolom Kanan */
 .hero-image-container {
     flex: 1;
     display: flex;
@@ -206,11 +216,10 @@ body {
     border-radius: 50%;
     border: 5px solid var(--primary-color-start);
     
-    /* Efek Glow Neon */
+    /* Efek Shadow Neon */
     box-shadow: 
-        0 0 20px rgba(0, 114, 255, 0.7),
-        0 0 40px rgba(0, 198, 255, 0.5),
-        0 0 60px rgba(0, 114, 255, 0.3);
+        0 0 15px rgba(0, 198, 255, 0.7), 
+        0 0 30px rgba(50, 205, 50, 0.5); 
     
     transition: transform 0.4s ease-in-out;
 }
@@ -225,14 +234,14 @@ body {
 /* =================================== */
 .about-section {
     padding: 80px 20px;
-    background-color: #121212; 
-    border-top: 1px solid #1f1f1f;
+    background-color: var(--background-mid); 
+    border-top: 1px solid #3A3A3A; 
 }
 
 .about-container {
     display: flex;
     justify-content: center;
-    align-items: flex-start; /* Alignment atas */
+    align-items: flex-start; 
     gap: 50px;
     max-width: 1100px;
     margin: 0 auto;
@@ -240,11 +249,11 @@ body {
 
 .about-text-card {
     flex: 2;
-    background-color: var(--card-background);
+    background-color: var(--card-background); 
     padding: 30px;
     border-radius: 12px;
-    border: 1px solid #333;
-    box-shadow: 0 0 10px rgba(0, 198, 255, 0.1);
+    border: 1px solid #3A3A3A; 
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5); 
 }
 
 .about-text-card h3 {
@@ -255,33 +264,29 @@ body {
     background-clip: text;
     -webkit-text-fill-color: transparent; 
     text-fill-color: transparent;
-    text-shadow: 0 0 5px rgba(0, 114, 255, 0.4); 
+    text-shadow: none; 
 }
 
 .about-text-card p {
     font-size: 1.05em;
     margin-bottom: 20px;
-    color: #b0b0b0;
+    color: var(--text-light); 
 }
-
-/* ... di bagian 2.5 ABOUT SECTION ... */
 
 .academic-highlight {
     display: flex;
     margin: 25px 0 35px 0;
-    padding: 10px;
-    /* WARNA GARIS TEPI DIGANTI KE BIRU NEON */
+    padding: 15px; 
     border-left: 5px solid var(--primary-color-start); 
-    background-color: #1e1e1e;
+    background-color: #252525; 
     border-radius: 4px;
 }
 
 .highlight-icon {
     font-size: 1.8em;
     margin-right: 15px;
-    /* WARNA IKON DIGANTI KE BIRU NEON */
     color: var(--primary-color-start); 
-    text-shadow: 0 0 5px rgba(0, 198, 255, 0.8);
+    text-shadow: 0 0 8px rgba(0, 198, 255, 0.5); 
 }
 
 
@@ -289,26 +294,26 @@ body {
 .about-profile-styled {
     flex: 1;
     max-width: 350px;
-    background-color: var(--card-background);
+    background-color: var(--card-background); 
     padding: 15px;
     border-radius: 12px;
     border: 1px solid var(--primary-color-start);
-    box-shadow: 0 0 15px rgba(0, 198, 255, 0.5); 
+    box-shadow: 0 0 20px rgba(0, 198, 255, 0.5); 
     text-align: center;
     transition: transform 0.3s ease;
 }
 
 .about-profile-styled:hover {
     transform: translateY(-5px);
-    box-shadow: 0 0 25px rgba(0, 198, 255, 0.8);
+    box-shadow: 0 0 30px rgba(50, 205, 50, 0.8); 
 }
 
 /* PERBAIKAN: Kontrol ukuran gambar agar tidak terlalu besar */
 .about-profile-styled img {
-    width: 100%; /* Gambar akan mengisi 100% dari padding kartu */
+    width: 100%; 
     height: auto;
-    max-height: 536px; /* Batasi tinggi maksimum gambar */
-    object-fit: cover; /* Pastikan gambar tetap proporsional */
+    max-height: 473px; 
+    object-fit: cover; 
     border-radius: 8px;
     display: block;
     margin-bottom: 15px;
@@ -319,10 +324,8 @@ body {
     font-weight: bold;
     font-size: 0.95em;
     padding: 5px 0;
-    border-top: 1px solid #2e2e2e;
+    border-top: 1px solid #444444; 
 }
-
-/* ... kode CSS lainnya ... */
 
 /* Penyesuaian Responsif untuk About Section */
 @media (max-width: 850px) {
@@ -348,16 +351,15 @@ body {
         padding: 20px;
     }
 }
-/* ... kode CSS lainnya ... */
 
 /* =================================== */
-/* 3. SKILLS SECTION (TAGS NEON) */
+/* 3. SKILLS SECTION (TAGS GELAP) */
 /* =================================== */
 .skills-section {
     padding: 60px 20px;
     text-align: center;
     background-color: var(--background-dark); 
-    border-top: 1px solid #1f1f1f;
+    border-top: 1px solid #3A3A3A;
 }
 
 .skills-container {
@@ -374,51 +376,49 @@ body {
     font-weight: bold;
     font-size: 1em;
     cursor: default;
-    transition: all 0.3s ease;
+    transition: all 0.4s ease;
     border: 2px solid;
-    background-color: var(--card-background); 
-    color: white;
+    background-color: #252525; 
+    color: var(--text-secondary); 
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
 }
 
 .skill-tag:hover {
     transform: translateY(-5px);
-    box-shadow: 0 0 15px rgba(0, 114, 255, 0.8);
-}
-
-.skill-icon {
-    margin-right: 8px;
+    box-shadow: 0 0 15px rgba(0, 198, 255, 0.5); 
+    background-color: #303030; 
+    color: var(--text-light);
 }
 
 /* Warna dan Glow spesifik untuk setiap teknologi */
 .laravel-tag {
     border-color: #FF2D20;
-    box-shadow: 0 0 10px rgba(255, 45, 32, 0.4);
+    box-shadow: 0 0 10px rgba(255, 45, 32, 0.5);
 }
 .ci4-tag {
-    border-color: #EE4322; /* Warna CodeIgniter Orange */
+    border-color: #EE4322; 
     box-shadow: 0 0 10px rgba(238, 67, 34, 0.5);
 }
 .php-tag {
     border-color: #777BB4;
-    box-shadow: 0 0 10px rgba(119, 123, 180, 0.4);
+    box-shadow: 0 0 10px rgba(119, 123, 180, 0.5);
 }
 .python-tag {
-    border-color: #306998; /* Warna Biru Python */
+    border-color: #306998; 
     box-shadow: 0 0 10px rgba(48, 105, 152, 0.5);
 }
 .js-tag {
     border-color: #F7DF1E;
     color: #F7DF1E; 
-    box-shadow: 0 0 10px rgba(247, 223, 30, 0.4);
+    box-shadow: 0 0 10px rgba(247, 223, 30, 0.5);
 }
 .frontend-tag {
     border-color: var(--primary-color-start);
-    box-shadow: 0 0 10px rgba(0, 198, 255, 0.4);
+    box-shadow: 0 0 10px rgba(0, 198, 255, 0.5);
 }
-/* Tambahan baru untuk Figma UI/UX */
 .figma-tag {
-    border-color: #A259FF; /* Warna Ungu Figma */
-    box-shadow: 0 0 10px rgba(162, 89, 255, 0.6);
+    border-color: #A259FF; 
+    box-shadow: 0 0 10px rgba(162, 89, 255, 0.5);
 }
 
 /* =================================== */
@@ -426,7 +426,7 @@ body {
 /* =================================== */
 .projects-section {
     padding: 60px 20px;
-    background-color: #121212; 
+    background-color: var(--background-mid); 
 }
 
 .projects-container {
@@ -438,19 +438,20 @@ body {
 }
 
 .project-card {
-    background-color: var(--card-background);
-    border: 1px solid #333;
+    background-color: var(--card-background); 
+    border: 1px solid #3A3A3A; 
     padding: 25px;
     border-radius: 10px;
     width: 350px;
     transition: all 0.4s ease;
-    box-shadow: 0 0 15px rgba(0, 114, 255, 0.2); 
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.5); 
 }
 
 .project-card:hover {
     transform: translateY(-8px);
-    box-shadow: 0 8px 25px rgba(0, 198, 255, 0.5);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.7), 0 0 10px rgba(0, 198, 255, 0.3); 
     border-color: var(--primary-color-start);
+    background-color: #353535; 
 }
 
 .project-title {
@@ -465,22 +466,22 @@ body {
 
 .project-company {
     font-size: 0.9em;
-    color: #00FFC6; 
+    color: var(--primary-color-end); 
     margin-bottom: 15px;
     font-weight: bold;
 }
 
 .project-desc {
-    color: #b0b0b0;
+    color: var(--text-secondary); 
     margin-bottom: 20px;
 }
 
 /* =================================== */
-/* 5. FITUR SECTION (KARTU NEON) */
+/* 5. FITUR SECTION (KARTU GELAP) */
 /* =================================== */
 .main-content {
     padding: 60px 20px;
-    background-color: var(--background-dark);
+    background-color: var(--background-dark); 
 }
 
 .main-title {
@@ -492,7 +493,7 @@ body {
     background-clip: text;
     -webkit-text-fill-color: transparent; 
     text-fill-color: transparent;
-    text-shadow: 0 0 10px rgba(0, 114, 255, 0.5); 
+    text-shadow: none; 
 }
 
 .card-container {
@@ -504,25 +505,26 @@ body {
 }
 
 .neon-card {
-    background-color: var(--card-background);
-    border: 1px solid #333;
+    background-color: var(--card-background); 
+    border: 1px solid #3A3A3A; 
     padding: 30px;
     border-radius: 12px;
     width: 300px;
     text-align: center;
     position: relative;
     
-    /* Efek Neon Utama */
-    box-shadow: var(--neon-glow-shadow); 
+    /* Efek Shadow Gelap Utama */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5); 
         
     transition: all 0.4s ease-in-out;
 }
 
 .neon-card:hover {
-    background-color: #1f1f1f;
+    background-color: #353535; 
     box-shadow: 
-        0 0 15px rgba(0, 198, 255, 0.8), 
-        0 0 30px rgba(0, 114, 255, 0.7); 
+        0 4px 20px rgba(0, 0, 0, 0.7), 
+        0 0 10px rgba(50, 205, 50, 0.5); 
+    border-color: var(--primary-color-end);
     transform: scale(1.03);
 }
 
@@ -534,11 +536,11 @@ body {
     text-fill-color: transparent;
     font-size: 1.6em;
     margin-bottom: 15px;
-    text-shadow: 0 0 5px rgba(0, 114, 255, 0.5); 
+    text-shadow: none; 
 }
 
 .neon-card p {
-    color: #b0b0b0;
+    color: var(--text-secondary); 
     margin-bottom: 0;
     font-size: 0.95em;
 }
@@ -555,13 +557,14 @@ body {
     border-radius: 50%;
     
     background-image: var(--primary-gradient);
-    box-shadow: 0 0 10px var(--primary-color-start), 0 0 20px var(--primary-color-end);
+    /* Shadow ikon disesuaikan agar terang (Neon) */
+    box-shadow: 0 0 10px rgba(0, 198, 255, 0.6), 0 0 25px rgba(50, 205, 50, 0.4);
 }
 
 .icon {
     font-size: 2em;
     line-height: 1;
-    color: black; 
+    color: var(--background-dark); 
 }
 
 .card-link {
@@ -573,7 +576,7 @@ body {
 
 .card-link:hover {
     color: var(--primary-color-end);
-    text-shadow: 0 0 5px var(--primary-color-end);
+    text-shadow: none; 
 }
 
 /* =================================== */
@@ -581,9 +584,9 @@ body {
 /* =================================== */
 .contact-section {
     padding: 80px 20px;
-    background-color: var(--background-dark); 
+    background-color: var(--background-mid); 
     text-align: center;
-    border-top: 1px solid #1f1f1f;
+    border-top: 1px solid #3A3A3A;
 }
 
 .contact-container {
@@ -596,14 +599,14 @@ body {
 
 .contact-form-card,
 .contact-info-card {
-    background-color: var(--card-background);
-    border: 1px solid #333;
+    background-color: var(--card-background); 
+    border: 1px solid #3A3A3A; 
     padding: 30px;
     border-radius: 12px;
     width: 100%;
     max-width: 450px;
     text-align: left;
-    box-shadow: 0 0 10px rgba(0, 114, 255, 0.2);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
 }
 
 .contact-form-card h3,
@@ -615,7 +618,7 @@ body {
     background-clip: text;
     -webkit-text-fill-color: transparent; 
     text-fill-color: transparent;
-    text-shadow: 0 0 5px rgba(0, 114, 255, 0.5); 
+    text-shadow: none; 
 }
 
 /* Styling Formulir */
@@ -624,10 +627,10 @@ body {
     width: 100%;
     padding: 15px;
     margin-bottom: 20px;
-    border: 1px solid #333;
+    border: 1px solid #444444; 
     border-radius: 8px;
-    background-color: #1e1e1e;
-    color: white;
+    background-color: #252525; 
+    color: var(--text-light); 
     font-size: 1em;
     transition: border-color 0.3s, box-shadow 0.3s;
 }
@@ -648,7 +651,7 @@ body {
     font-size: 1.1em;
 }
 
-/* Styling Info Kontak (Ikon Neon Biru Konsisten) */
+/* Styling Info Kontak (Ikon Gradien Konsisten) */
 .info-item {
     display: flex;
     align-items: center;
@@ -658,19 +661,23 @@ body {
 .info-icon {
     font-size: 1.5em;
     margin-right: 15px;
-    color: var(--primary-color-start); 
-    text-shadow: 0 0 5px rgba(0, 198, 255, 0.8); 
+    background-image: var(--primary-gradient);
+    -webkit-background-clip: text; 
+    background-clip: text;
+    -webkit-text-fill-color: transparent; 
+    text-fill-color: transparent;
+    text-shadow: none; 
 }
 
 .contact-info-card p {
-    color: #b0b0b0;
+    color: var(--text-secondary); 
 }
 
 /* Social Links - Mengatur margin agar terpisah dari info kontak di atas */
 .social-links {
     margin-top: 30px; 
     padding-top: 20px;
-    border-top: 1px solid #333;
+    border-top: 1px solid #444444; 
 }
 
 /* Mengatur gaya tautan di dalam social links */
@@ -683,7 +690,7 @@ body {
 
 .social-links .info-item p a:hover {
     color: var(--primary-color-end);
-    text-shadow: 0 0 5px var(--primary-color-end);
+    text-shadow: none;
     text-decoration: underline;
 }
 
@@ -691,18 +698,19 @@ body {
 /* 7. FOOTER */
 /* =================================== */
 .site-footer {
-    background-color: #121212;
-    color: #b0b0b0;
+    background-color: #0A0A0A; 
+    color: var(--text-secondary); 
     text-align: center;
     padding: 20px;
     margin-top: 0;
-    border-top: 1px solid #333;
+    border-top: 1px solid #3A3A3A;
 }
 
 
 /* =================================== */
 /* MEDIA QUERY (MOBILE & RESPONSIF) */
 /* =================================== */
+
 @media (max-width: 850px) {
     /* Hero Section Responsif */
     .hero-content-wrapper {
@@ -746,7 +754,7 @@ body {
         cursor: pointer;
         font-size: 1.8em;
         line-height: 1; 
-        color: white;
+        color: var(--text-light); 
         position: relative;
         z-index: 1001;
         height: 100%; 
@@ -766,9 +774,9 @@ body {
 
     /* --- LOGIKA IKON X --- */
     #nav-toggle:checked + .menu-icon {
-        color: transparent;     transform: none;
+        color: transparent;      transform: none;
     }
-       .menu-icon::before {
+    .menu-icon::before {
         content: "\2715"; /* Kode unicode untuk 'X' */
         font-size: 1.2em;
         line-height: 1; 
@@ -791,7 +799,7 @@ body {
         display: none;
         flex-direction: column;
         width: 100%;
-        background-color: rgba(18, 18, 18, 0.95); 
+        background-color: rgba(30, 30, 30, 0.98); 
         position: absolute;
         top: var(--navbar-height); 
         left: 0;
@@ -805,56 +813,23 @@ body {
 
     .nav-links a {
         padding: 15px 20px;
-        border-top: 1px solid #333;
+        border-top: 1px solid #444444; 
         font-size: 1em;
         transform: none;
-        color: white;
+        color: var(--text-light); 
         width: 100%; 
         text-align: left; 
     }
     
     .nav-links a:hover {
         background-image: none; 
-        -webkit-text-fill-color: white;
-        text-fill-color: white;
-        background-color: #2a2a2a; 
+        -webkit-text-fill-color: var(--text-light);
+        text-fill-color: var(--text-light);
+        background-color: #252525; 
     }
 
     /* Konten Responsif */
     .card-container, .projects-container {
         padding: 0;
-        flex-direction: column;
-        align-items: center;
     }
-    
-    .neon-card, .project-card {
-        width: 90%; 
-    }
-    
-    .skills-container {
-        padding: 0 10px;
-    }
-
-    .contact-form-card,
-    .contact-info-card {
-        max-width: 90%;
-    }
-    
-    .social-links {
-        margin-top: 30px; 
-    }
-}
-
-/* Styling Info Kontak (Pastikan tidak ada duplikasi dan kesalahan ketik) */
-.info-item {
-    display: flex;
-    align-items: center;
-    margin-bottom: 20px; 
-}
-
-.info-icon {
-    font-size: 1.5em; 
-    margin-right: 15px;
-    color: var(--primary-color-start); 
-    text-shadow: 0 0 5px rgba(0, 198, 255, 0.8); 
 }
